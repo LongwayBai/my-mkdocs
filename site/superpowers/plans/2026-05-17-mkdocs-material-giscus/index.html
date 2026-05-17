@@ -1,0 +1,997 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../..">
+      
+      
+        <link rel="next" href="../../specs/2026-05-17-mkdocs-material-giscus-design/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>MkDocs + Material + Giscus Implementation Plan - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mkdocs-material-giscus-implementation-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MkDocs + Material + Giscus Implementation Plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs Material + Giscus Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Superpowers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Superpowers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs + Material + Giscus Implementation Plan
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs + Material + Giscus Implementation Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-1-configure-mkdocs-to-use-material-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1: Configure MkDocs to use Material overrides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-2-add-the-giscus-comments-partial-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2: Add the Giscus comments partial override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-3-turn-the-homepage-into-the-visible-demo-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 3: Turn the homepage into the visible demo page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specs/2026-05-17-mkdocs-material-giscus-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs + Material + Giscus Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-1-configure-mkdocs-to-use-material-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1: Configure MkDocs to use Material overrides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-2-add-the-giscus-comments-partial-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2: Add the Giscus comments partial override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-3-turn-the-homepage-into-the-visible-demo-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 3: Turn the homepage into the visible demo page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mkdocs-material-giscus-implementation-plan">MkDocs + Material + Giscus Implementation Plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Convert the minimal MkDocs site to Material for MkDocs and add a visible Giscus comment integration skeleton that renders on the homepage when <code>comments: true</code> is set.</p>
+<p><strong>Architecture:</strong> Use Material's built-in template override path instead of building a custom MkDocs plugin. The implementation will update <code>mkdocs.yml</code>, add <code>overrides/partials/comments.html</code> with a Giscus embed and palette sync logic, and update <code>docs/index.md</code> to opt into comments and explain the demo.</p>
+<p><strong>Tech Stack:</strong> MkDocs, Material for MkDocs, Jinja template overrides, Giscus embed script, Markdown front matter</p>
+<hr />
+<h2 id="file-structure">File Structure</h2>
+<ul>
+<li>Modify: <code>mkdocs.yml</code></li>
+<li>Declare the Material theme and <code>custom_dir</code> for overrides.</li>
+<li>Create: <code>overrides/partials/comments.html</code></li>
+<li>Render the Giscus section only when <code>page.meta.comments</code> is enabled.</li>
+<li>Modify: <code>docs/index.md</code></li>
+<li>Add front matter and replace starter content with a focused demo page.</li>
+</ul>
+<p>No test files will be created because this repository currently has no test framework, and this work is primarily configuration/template integration. Verification will use <code>mkdocs build</code> and file-level inspection.</p>
+<h3 id="task-1-configure-mkdocs-to-use-material-overrides">Task 1: Configure MkDocs to use Material overrides</h3>
+<p><strong>Files:</strong>
+- Modify: <code>mkdocs.yml</code></p>
+<ul>
+<li>[ ] <strong>Step 1: Inspect the current config before changing it</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">python - &lt;&lt;'PY'
+from pathlib import Path
+print(Path('mkdocs.yml').read_text())
+PY
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">site_name: My Docs
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 2: Install Material for MkDocs in the active environment if it is missing</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">python -m pip install mkdocs-material
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">Successfully installed mkdocs-material ...
+</code></pre>
+<p>If the package is already installed, pip may report it is already satisfied.</p>
+<ul>
+<li>[ ] <strong>Step 3: Write the updated MkDocs configuration</strong></li>
+</ul>
+<p>Replace <code>mkdocs.yml</code> with:</p>
+<pre><code class="language-yaml">site_name: My Docs
+
+theme:
+  name: material
+  custom_dir: overrides
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 4: Run a build to verify the new config is recognized</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">mkdocs build
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: .../site
+INFO    -  Documentation built in ... seconds
+</code></pre>
+<p>At this point the build should succeed even though the comments partial does not exist yet.</p>
+<ul>
+<li>[ ] <strong>Step 5: Record a checkpoint</strong></li>
+</ul>
+<p>Because this workspace is not currently a git repository, record progress with this note in your execution log instead of committing:</p>
+<pre><code class="language-text">Checkpoint: Material theme configured in mkdocs.yml and build passes.
+</code></pre>
+<h3 id="task-2-add-the-giscus-comments-partial-override">Task 2: Add the Giscus comments partial override</h3>
+<p><strong>Files:</strong>
+- Create: <code>overrides/partials/comments.html</code></p>
+<ul>
+<li>[ ] <strong>Step 1: Create the override directory structure</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">mkdir -p overrides/partials
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">[no output]
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 2: Write the comments partial</strong></li>
+</ul>
+<p>Create <code>overrides/partials/comments.html</code> with:</p>
+<pre><code class="language-html">{% if page.meta.comments %}
+  &lt;h2 id=&quot;__comments&quot;&gt;Comments&lt;/h2&gt;
+  &lt;p&gt;
+    This page is wired for Giscus. Replace the placeholder values below with
+    your real repository and category identifiers to activate comments.
+  &lt;/p&gt;
+  &lt;script
+    src=&quot;https://giscus.app/client.js&quot;
+    data-repo=&quot;OWNER/REPOSITORY&quot;
+    data-repo-id=&quot;REPLACE_WITH_REPO_ID&quot;
+    data-category=&quot;Announcements&quot;
+    data-category-id=&quot;REPLACE_WITH_CATEGORY_ID&quot;
+    data-mapping=&quot;pathname&quot;
+    data-reactions-enabled=&quot;1&quot;
+    data-emit-metadata=&quot;1&quot;
+    data-input-position=&quot;top&quot;
+    data-theme=&quot;light&quot;
+    data-lang=&quot;en&quot;
+    crossorigin=&quot;anonymous&quot;
+    async
+  &gt;
+  &lt;/script&gt;
+
+  &lt;script&gt;
+    var giscus = document.querySelector(&quot;script[src*=giscus]&quot;)
+
+    var palette = __md_get(&quot;__palette&quot;)
+    if (palette &amp;&amp; typeof palette.color === &quot;object&quot;) {
+      var theme = palette.color.scheme === &quot;slate&quot;
+        ? &quot;transparent_dark&quot;
+        : &quot;light&quot;
+
+      giscus.setAttribute(&quot;data-theme&quot;, theme)
+    }
+
+    document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+      var ref = document.querySelector(&quot;[data-md-component=palette]&quot;)
+      if (!ref) return
+
+      ref.addEventListener(&quot;change&quot;, function () {
+        var palette = __md_get(&quot;__palette&quot;)
+        if (palette &amp;&amp; typeof palette.color === &quot;object&quot;) {
+          var theme = palette.color.scheme === &quot;slate&quot;
+            ? &quot;transparent_dark&quot;
+            : &quot;light&quot;
+
+          var frame = document.querySelector(&quot;.giscus-frame&quot;)
+          if (!frame) return
+
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: theme } } },
+            &quot;https://giscus.app&quot;
+          )
+        }
+      })
+    })
+  &lt;/script&gt;
+{% endif %}
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 3: Verify the partial is discoverable by MkDocs</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">mkdocs build
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: .../site
+INFO    -  Documentation built in ... seconds
+</code></pre>
+<p>If the build fails here, the most likely issue is malformed Jinja/HTML in the partial.</p>
+<ul>
+<li>[ ] <strong>Step 4: Inspect the created partial for placeholder clarity</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">python - &lt;&lt;'PY'
+from pathlib import Path
+text = Path('overrides/partials/comments.html').read_text()
+for token in ['OWNER/REPOSITORY', 'REPLACE_WITH_REPO_ID', 'REPLACE_WITH_CATEGORY_ID']:
+    print(token, token in text)
+PY
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">OWNER/REPOSITORY True
+REPLACE_WITH_REPO_ID True
+REPLACE_WITH_CATEGORY_ID True
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 5: Record a checkpoint</strong></li>
+</ul>
+<p>Record this note in the execution log:</p>
+<pre><code class="language-text">Checkpoint: comments partial added with explicit Giscus placeholders and palette sync logic.
+</code></pre>
+<h3 id="task-3-turn-the-homepage-into-the-visible-demo-page">Task 3: Turn the homepage into the visible demo page</h3>
+<p><strong>Files:</strong>
+- Modify: <code>docs/index.md</code></p>
+<ul>
+<li>[ ] <strong>Step 1: Inspect the current homepage before replacing it</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">python - &lt;&lt;'PY'
+from pathlib import Path
+print(Path('docs/index.md').read_text())
+PY
+</code></pre>
+<p>Expected output includes the starter heading:</p>
+<pre><code class="language-text"># Welcome to MkDocs
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 2: Replace the homepage content with the demo page</strong></li>
+</ul>
+<p>Replace <code>docs/index.md</code> with:</p>
+<pre><code class="language-markdown">---
+comments: true
+---
+
+# MkDocs Material + Giscus Demo
+
+This page demonstrates a minimal Giscus integration for a MkDocs site using
+Material for MkDocs.
+
+## What to expect
+
+- The comment section should appear below this page.
+- The embedded Giscus snippet still uses placeholder repository values.
+- Replace those placeholder values in `overrides/partials/comments.html` to
+  activate real comments.
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 3: Build the site and verify the homepage still renders</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">mkdocs build
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: .../site
+INFO    -  Documentation built in ... seconds
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 4: Serve or inspect the generated site to confirm the comments section exists</strong></li>
+</ul>
+<p>Run:</p>
+<pre><code class="language-bash">python - &lt;&lt;'PY'
+from pathlib import Path
+html = Path('site/index.html').read_text()
+checks = {
+    'comments heading': 'Comments' in html,
+    'giscus script': 'giscus.app/client.js' in html,
+    'placeholder repo': 'OWNER/REPOSITORY' in html,
+}
+for name, ok in checks.items():
+    print(f'{name}: {ok}')
+PY
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">comments heading: True
+giscus script: True
+placeholder repo: True
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 5: Record a final checkpoint</strong></li>
+</ul>
+<p>Record this note in the execution log:</p>
+<pre><code class="language-text">Checkpoint: homepage updated, comment section rendered into built output, and placeholders are ready for real Giscus values.
+</code></pre>
+<h2 id="final-verification">Final Verification</h2>
+<ul>
+<li>[ ] Run the full final verification command:</li>
+</ul>
+<pre><code class="language-bash">mkdocs build
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: .../site
+INFO    -  Documentation built in ... seconds
+</code></pre>
+<ul>
+<li>[ ] Verify the final output still contains the key integration markers:</li>
+</ul>
+<pre><code class="language-bash">python - &lt;&lt;'PY'
+from pathlib import Path
+html = Path('site/index.html').read_text()
+required = [
+    'MkDocs Material + Giscus Demo',
+    'Comments',
+    'giscus.app/client.js',
+    'OWNER/REPOSITORY',
+]
+for item in required:
+    print(item, item in html)
+PY
+</code></pre>
+<p>Expected result:</p>
+<pre><code class="language-text">MkDocs Material + Giscus Demo True
+Comments True
+giscus.app/client.js True
+OWNER/REPOSITORY True
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

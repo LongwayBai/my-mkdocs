@@ -1,0 +1,59 @@
+{% if page.meta.comments %}
+  <h2 id="__comments">Comments</h2>
+  <p>
+    This page is wired for Giscus. Replace the placeholder values below with
+    your real repository and category identifiers to activate comments.
+  </p>
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="LongwayBai/my-mkdocs"
+    data-repo-id="R_kgDOSfnTeA"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOSfnTeM4C9NyF"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    crossorigin="anonymous"
+    async
+  >
+  </script>
+
+  <script>
+    var giscus = document.querySelector("script[src*=giscus]")
+
+    var palette = __md_get("__palette")
+    if (palette && typeof palette.color === "object") {
+      var theme = palette.color.scheme === "slate"
+        ? "transparent_dark"
+        : "light"
+
+      giscus.setAttribute("data-theme", theme)
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
+
+      ref.addEventListener("change", function () {
+        var palette = __md_get("__palette")
+        if (palette && typeof palette.color === "object") {
+          var theme = palette.color.scheme === "slate"
+            ? "transparent_dark"
+            : "light"
+
+          var frame = document.querySelector(".giscus-frame")
+          if (!frame) return
+
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: theme } } },
+            "https://giscus.app"
+          )
+        }
+      })
+    })
+  </script>
+{% endif %}
