@@ -3,3 +3,9 @@ site_name: My Docs
 theme:
   name: material
   custom_dir: overrides
+
+extra_css:
+  - stylesheets/feedback.css
+
+extra_javascript:
+  - javascripts/feedback.js
