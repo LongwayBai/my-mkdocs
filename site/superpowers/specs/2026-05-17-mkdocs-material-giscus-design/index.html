@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../../plans/2026-05-17-mkdocs-material-giscus/">
+        <link rel="prev" href="../2026-05-17-local-feedback-design/">
       
       
       
@@ -43,6 +43,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../../stylesheets/feedback.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -317,6 +319,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../plans/2026-05-17-local-feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Page Feedback Implementation Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../plans/2026-05-17-mkdocs-material-giscus/" class="md-nav__link">
         
   
@@ -394,6 +424,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-05-17-local-feedback-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Page Feedback Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1066,9 +1124,29 @@
 
 
 
-
-
-
+<section class="page-feedback" aria-labelledby="page-feedback-title">
+  <p id="page-feedback-title" class="page-feedback__title">Was this page helpful?</p>
+  <div class="page-feedback__actions" data-feedback-root>
+    <button
+      type="button"
+      class="page-feedback__button"
+      data-feedback-button="up"
+      aria-pressed="false"
+    >
+      <span aria-hidden="true">👍</span>
+      <span>Helpful</span>
+    </button>
+    <button
+      type="button"
+      class="page-feedback__button"
+      data-feedback-button="down"
+      aria-pressed="false"
+    >
+      <span aria-hidden="true">👎</span>
+      <span>Not helpful</span>
+    </button>
+  </div>
+</section>
 
                 
               </article>
@@ -1111,6 +1189,8 @@
     
     
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../javascripts/feedback.js"></script>
       
     
   </body>
